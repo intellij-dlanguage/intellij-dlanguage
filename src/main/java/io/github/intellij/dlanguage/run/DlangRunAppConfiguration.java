@@ -135,16 +135,16 @@ public class DlangRunAppConfiguration extends ModuleBasedConfiguration<RunConfig
 
     @Override
     public boolean isBuildProjectOnEmptyModuleList() {
-        return true;
-    }
-
-    @Override
-    public boolean isBuildBeforeLaunchAddedByDefault() {
         return false;
     }
 
     @Override
-    public boolean isExcludeCompileBeforeLaunchOption() {
+    public boolean isBuildBeforeLaunchAddedByDefault() {
         return true;
+    }
+
+    @Override
+    public boolean isExcludeCompileBeforeLaunchOption() {
+        return false;
     }
 }

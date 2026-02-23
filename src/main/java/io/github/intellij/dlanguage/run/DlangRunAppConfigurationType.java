@@ -48,9 +48,12 @@ public class DlangRunAppConfigurationType extends ConfigurationTypeBase {
         public void configureBeforeRunTaskDefaults(Key<? extends BeforeRunTask> providerID, BeforeRunTask task) {
             // potentially we could enable DlangRunDmdConfigurationType.ID
             // to do that we'll need to change the overridden boolean values in DlangRunAppConfiguration and
-            // also add a <stepsBeforeRunProvider implementation="DlangCompileBeforeRunProvider" id="dlangCompileBeforeRun"/>
+            // also add a <stepsBeforeRunProvider implementation="DlangCompileBeforeRunProvider" id="D Compile Before Run"/>
             // to the plugin.xml and creating a BeforeRunTask which compiles the project.
             // see: https://stackoverflow.com/a/53979347/912408
+
+            // enable the DlangCompileBeforeRun task
+            task.setEnabled(DlangCompileBeforeRunProvider.ID.equals(providerID));
         }
     }
 

@@ -218,6 +218,11 @@
             language="D"/>
         <langCodeStyleSettingsProvider implementation="io.github.intellij.dlanguage.features.formatter.settings.DLanguageCodeStyleSettingsProvider"/>
 
+        <!-- Run Configurations (the configurationTypes are registered in code) -->
+<!--        <configurationType implementation="io.github.intellij.dlanguage.run.DlangRunDmdConfigurationType"/>-->
+<!--        <configurationType implementation="io.github.intellij.dlanguage.run.DlangRunAppConfigurationType"/>-->
+        <stepsBeforeRunProvider id="dlangCompileBeforeRun" implementation="io.github.intellij.dlanguage.run.DlangCompileBeforeRunProvider" />
+
         <!-- dunit support -->
         <configurationType implementation="io.github.intellij.dlanguage.unittest.DUnitTestRunConfigurationType"/>
         <runConfigurationProducer implementation="io.github.intellij.dlanguage.unittest.DUnitTestRunConfigurationProducer"/>
