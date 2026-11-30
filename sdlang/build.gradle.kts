@@ -51,6 +51,8 @@ tasks {
         doLast {
             println("SDLang Parser and psi elements generated")
         }
+        // We need to explicitly cache the impl folder as it is not under the psi folder (so not cached by default)
+        outputs.dir(targetRootOutputDir.get().asFile.absolutePath + "/io/github/intellij/dlanguage/sdlang/impl/")
     }
 }
 
