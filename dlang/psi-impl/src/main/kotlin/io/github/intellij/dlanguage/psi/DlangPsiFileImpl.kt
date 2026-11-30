@@ -18,6 +18,7 @@ import io.github.intellij.dlanguage.psi.named.DLanguageModuleDeclaration
 import io.github.intellij.dlanguage.resolve.PROCESSED_FILES_KEY
 import io.github.intellij.dlanguage.utils.getImportText
 import org.apache.commons.lang3.StringUtils
+import org.apache.commons.lang3.Strings
 import java.util.*
 import javax.swing.Icon
 
@@ -150,7 +151,7 @@ class DlangPsiFileImpl(viewProvider: FileViewProvider) : PsiFileBase(viewProvide
         val module = findChildByClass(
             DLanguageModuleDeclaration::class.java
         )
-        val extensionLessName = StringUtils.removeEnd(name, ".d")
+        val extensionLessName = Strings.CS.removeEnd(name, ".d")
         val packageName = getPackageName()
         var newModuleName = extensionLessName
         if (!packageName.isNullOrEmpty()) newModuleName = "$packageName.$extensionLessName"
