@@ -19,15 +19,15 @@ import java.util.concurrent.TimeUnit
 object DtoolUtils {
 
     // This list of D Tool versions will need to be manually maintained until we have a web service in place
-    const val DMD_LATEST: String = "2.106.0"
-    const val LDC_LATEST: String = "1.35.0"
+    const val DMD_LATEST: String = "2.114.0"
+    const val LDC_LATEST: String = "1.43.0"
 
-    const val SERVE_D_LATEST: String = "0.7.5"
+    const val SERVE_D_LATEST: String = "0.9.1"
 
-    const val DUB_LATEST: String = "1.35.0"
+    const val DUB_LATEST: String = "1.43.0"
     const val DSCANNER_LATEST: String = "v0.15.2" // v0.16.0-beta.4
-    const val DCD_LATEST: String = "v0.15.2" // v0.9.10, OR v0.9.10-alpha.0
-    const val DFORMAT_LATEST: String = "v0.15.1"
+    const val DCD_LATEST: String = "v0.19.4" // v0.9.10, OR v0.9.10-alpha.0
+    const val DFORMAT_LATEST: String = "v0.15.2"
 
 
     val STANDARD_TOOL_PATHS: List<Path>

@@ -15,12 +15,12 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 16 # usually takes around 10 minutes
     name: IDEA ${{ matrix.idea }} & JDK ${{ matrix.jdk }}
     strategy:
       fail-fast: false
       matrix:
-        idea: [ '2026.2', '2026.2.1', '2026.2.3' ]
+        idea: [ '2026.2', '2026.2.4', '2026.2.5', '2026.2.5.1', '2026.3', '2026.3.0.1' ]
         jdk: [ '25' ]
         #os: [ubuntu-latest, windows-latest, macOS-latest]
 
