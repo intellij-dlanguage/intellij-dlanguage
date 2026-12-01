@@ -1,4 +1,5 @@
 import org.jetbrains.intellij.platform.gradle.tasks.VerifyPluginTask.FailureLevel
+import org.jetbrains.intellij.platform.gradle.tasks.VerifyPluginTask.VerificationReportsFormats
 
 fun properties(key: String) = providers.gradleProperty(key).get()
 
@@ -52,6 +53,12 @@ intellijPlatform {
         ides {
             current()
         }
+        // There's no XML format and the HTML output has limited info, so as a workaround out all formats
+        // so that we can use the markdown output in CI. As per advice from JetBrains:
+        // https://github.com/JetBrains/intellij-platform-gradle-plugin/issues/2255
+        // reports will be published to
+        // dlang/plugin-impl/build/reports/pluginVerifier/IU-***.***.***/
+        verificationReportsFormats = VerificationReportsFormats.ALL
 
 	    // builds now fail on [INTERNAL_API_USAGES, OVERRIDE_ONLY_API_USAGES, SCHEDULED_FOR_REMOVAL_API_USAGES, NOT_DYNAMIC]
         // see: https://platform.jetbrains.com/t/stricter-plugin-verification-in-intellij-platform-gradle-plugin-2-15-0/4169
