@@ -32,6 +32,10 @@ dependencies {
     testRuntimeOnly (libs.junit.engine)
     intellijPlatform {
         intellijIdea(providers.gradleProperty("ideaVersion").get())
+        bundledModules(
+            "intellij.platform.debugger",
+            "intellij.platform.debugger.impl",
+        )
         plugin("com.intellij.nativeDebug:${providers.gradleProperty("nativeDebugVersion").get()}")
         testFramework(TestFrameworkType.Platform)
     }

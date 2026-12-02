@@ -132,7 +132,9 @@ dependencies {
 
         intellijIdea(properties("ideaVersion"))
 
-        bundledModule("intellij.platform.langInjection")
+        bundledModules(
+            "intellij.platform.langInjection",
+        )
         bundledPlugins(
             "com.intellij.java",
             "com.intellij.java.ide",

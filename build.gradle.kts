@@ -108,17 +108,28 @@ dependencies {
 
     intellijPlatform {
         intellijIdea(providers.gradleProperty("ideaVersion").get())
-        bundledModules("intellij.platform.langInjection",
-            // TODO 2026.3 replace the two lines bellow by a "com.intellij.platform.testRunner" in bundledPlugins
-            "intellij.platform.testRunner",
-            "intellij.platform.smRunner",
-        )
+        bundledModules(
+            "intellij.platform.langInjection",
+            )
+        // TODO remove if when stop support for 2026.2 and merge the two bundledPlugin
+        if (providers.gradleProperty("ideaVersion").get().startsWith("2026.2")) {
+           bundledModules(
+               "intellij.platform.testRunner",
+               "intellij.platform.smRunner",
+           )
+        }
         bundledPlugins(
             "com.intellij.java",
             "com.intellij.java.ide",
             "com.intellij.modules.json",
             "com.intellij.copyright",
         )
+        // TODO remove if when stop support for 2026.2 and merge the two bundledPlugin
+        if (!providers.gradleProperty("ideaVersion").get().startsWith("2026.2")) {
+            bundledPlugin(
+            "com.intellij.platform.testRunner",
+            )
+        }
         testFramework(TestFrameworkType.Platform)
         testFramework(TestFrameworkType.Plugin.Java)
     }

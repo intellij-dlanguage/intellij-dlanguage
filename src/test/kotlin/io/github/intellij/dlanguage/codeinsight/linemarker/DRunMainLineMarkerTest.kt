@@ -1,6 +1,5 @@
 package io.github.intellij.dlanguage.codeinsight.linemarker
 
-import com.intellij.codeInsight.daemon.impl.DaemonCodeAnalyzerImpl
 import com.intellij.execution.lineMarker.RunLineMarkerProvider
 import com.intellij.util.ThreeState
 import io.github.intellij.dlanguage.DLightPlatformCodeInsightFixtureTestCase
@@ -12,7 +11,7 @@ class DRunMainLineMarkerTest : DLightPlatformCodeInsightFixtureTestCase("codeins
     fun doTest(fileContent: String, shouldFind: Boolean) {
         myFixture.configureByText("test.d", fileContent)
         myFixture.doHighlighting()
-        val markers = DaemonCodeAnalyzerImpl.getLineMarkers(myFixture.editor.document, myFixture.project)
+        val markers = myFixture.findAllGutters()
         if (shouldFind) {
             TestCase.assertEquals(1, markers.size)
             assertEquals(ThreeState.YES, RunLineMarkerProvider.hadAnythingRunnable(myFixture.file.virtualFile))
