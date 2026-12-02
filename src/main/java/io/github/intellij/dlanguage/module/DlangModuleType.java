@@ -55,8 +55,8 @@ public class DlangModuleType extends ModuleType<DlangModuleBuilder> {
         return DLanguage.Icons.FILE;
     }
 
-    //@Override // todo: remove this overidden getter when it's removed from Intellij platform
-    public @NotNull Icon getNodeIcon(@Deprecated final boolean b) {
+    @Override
+    public @NotNull Icon getNodeIcon(final boolean b) {
         return DLanguage.Icons.FILE;
     }
 

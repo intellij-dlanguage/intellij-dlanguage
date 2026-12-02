@@ -226,7 +226,7 @@ public class DUnitTestRunProcessHandler extends ProcessHandler { // consider OSP
         final StringBuilder builder = new StringBuilder();
         try {
             final OSProcessHandler process = new OSProcessHandler(cmd.createProcess(), cmd.getCommandLineString());
-            process.addProcessListener(new ProcessAdapter() {
+            process.addProcessListener(new ProcessListener() {
                 @Override
                 public void onTextAvailable(@NotNull final ProcessEvent event, @NotNull final Key outputType) {
                     builder.append(event.getText());

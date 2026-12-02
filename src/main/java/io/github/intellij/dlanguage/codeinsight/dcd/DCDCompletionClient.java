@@ -3,10 +3,7 @@ package io.github.intellij.dlanguage.codeinsight.dcd;
 import com.google.common.collect.Maps;
 import com.intellij.execution.ExecutionException;
 import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.process.CapturingProcessHandler;
-import com.intellij.execution.process.ProcessAdapter;
-import com.intellij.execution.process.ProcessEvent;
-import com.intellij.execution.process.ProcessOutputType;
+import com.intellij.execution.process.*;
 import com.intellij.openapi.application.ApplicationManager;
 import com.intellij.openapi.diagnostic.Logger;
 import com.intellij.openapi.project.ProjectUtil;
@@ -47,15 +44,8 @@ public final class DCDCompletionClient {
     }
 
     public static synchronized List<Completion> autoComplete(final int position, @NotNull final PsiFile file) throws DCDClientException {
-        try {
-            return autoComplete(position, file, file.getText());
-        } catch (DCDError e) {
-            throw new DCDClientException(e);
-        }
-    }
+        var fileContent = file.getText();
 
-    @Deprecated
-    public static synchronized List<Completion> autoComplete(final int position, final PsiFile file, final String fileContent) throws DCDError {
         if (file.getProject().isDisposed()) {
             LOG.debug("Won't attempt auto completion via DCD as project is disposed");
             return Collections.emptyList();
@@ -90,7 +80,7 @@ public final class DCDCompletionClient {
         try {
             return runCommandLine(dcdClientCommand, fileText).get(2L, TimeUnit.SECONDS);
         } catch (InterruptedException | java.util.concurrent.ExecutionException | TimeoutException e) {
-            throw new DCDError(e);
+            throw new DCDClientException(e);
         }
     }
 
@@ -263,7 +253,7 @@ public final class DCDCompletionClient {
         public DCDClientProcessHandler(@NotNull final Process process) {
             super(process, StandardCharsets.UTF_8, process.toString());
 
-            this.addProcessListener(new ProcessAdapter() {
+            this.addProcessListener(new ProcessListener() {
                 @Override
                 public void onTextAvailable(@NotNull ProcessEvent event, @NotNull Key outputType) {
                     if(ProcessOutputType.isStdout(outputType)) {
@@ -273,13 +263,6 @@ public final class DCDCompletionClient {
                     }
                 }
             });
-        }
-    }
-
-    @Deprecated
-    public static class DCDError extends Exception {
-        DCDError(Throwable throwable) {
-            super(throwable);
         }
     }
 }

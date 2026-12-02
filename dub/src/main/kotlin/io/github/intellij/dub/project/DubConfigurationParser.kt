@@ -135,7 +135,7 @@ class DubConfigurationParser @JvmOverloads constructor(
             }
     }
 
-    @get:Deprecated("")
+    @Deprecated("")
     val dubPackageDependencies: List<DubPackage>
         /**
          * This method is now Deprecated as it makes more sense to users of this class to use getDubProject()

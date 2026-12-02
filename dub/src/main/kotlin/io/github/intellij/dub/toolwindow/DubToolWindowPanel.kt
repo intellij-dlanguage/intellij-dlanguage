@@ -177,7 +177,7 @@ class DubToolWindowPanel(val project: Project, val toolWindow: ToolWindow) :
             val dependenciesRootNode = DefaultMutableTreeNode("Dependencies")
             dependenciesRootNode.userObject = PackageDependenciesNode(project)
 
-            dubConfig.dubPackageDependencies?.forEach {
+            dubConfig.dubPackageDependencies.forEach {
                 // LibraryNode ??
 //                val dependencyNode = DefaultMutableTreeNode("${it.name} ${it.version}")
                 val dependencyNode = DefaultMutableTreeNode(it)

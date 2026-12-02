@@ -509,7 +509,7 @@ public class DLanguageToolsConfigurable implements SearchableConfigurable {
 
             this.complete = false;
 
-            this.addProcessListener(new ProcessAdapter() {
+            this.addProcessListener(new ProcessListener() {
                 @Override
                 public void onTextAvailable(@NotNull ProcessEvent event, @NotNull Key outputType) {
                     if(!complete && ProcessOutputTypes.STDOUT.equals(outputType)) {

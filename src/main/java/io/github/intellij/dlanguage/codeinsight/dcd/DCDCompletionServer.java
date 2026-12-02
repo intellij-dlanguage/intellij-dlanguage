@@ -3,10 +3,7 @@ package io.github.intellij.dlanguage.codeinsight.dcd;
 import com.intellij.execution.ExecutionException;
 import com.intellij.execution.configurations.GeneralCommandLine;
 import com.intellij.execution.configurations.ParametersList;
-import com.intellij.execution.process.KillableProcessHandler;
-import com.intellij.execution.process.ProcessAdapter;
-import com.intellij.execution.process.ProcessEvent;
-import com.intellij.execution.process.ProcessOutputType;
+import com.intellij.execution.process.*;
 import com.intellij.notification.NotificationGroupManager;
 import com.intellij.notification.NotificationType;
 import com.intellij.openapi.Disposable;
@@ -112,7 +109,7 @@ public final class DCDCompletionServer implements ToolChangeListener, Disposable
 
             this.processHandler = new DCDServerProcessHandler(cmd);
 
-            this.processHandler.addProcessListener(new ProcessAdapter() {
+            this.processHandler.addProcessListener(new ProcessListener() {
                 @Override
                 public void onTextAvailable(@NotNull ProcessEvent event, @NotNull Key outputType) {
                     if(ProcessOutputType.isStdout(outputType)) {

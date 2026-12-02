@@ -20,7 +20,7 @@ class DHighlightExitPointsHandler(
 
     override fun getFeatureId(): String = ProductivityFeatureNames.CODEASSISTS_HIGHLIGHT_RETURN
 
-    override fun selectTargets(targets: MutableList<out PsiElement>, selectionConsumer: Consumer<in MutableList<out PsiElement>>) {
+    override fun selectTargets(targets: List<PsiElement>, selectionConsumer: Consumer<in List<PsiElement>>) {
         selectionConsumer.consume(targets)
     }
 

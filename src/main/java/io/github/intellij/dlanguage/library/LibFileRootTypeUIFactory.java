@@ -12,7 +12,7 @@ public class LibFileRootTypeUIFactory implements OrderRootTypeUIFactory {
     @Override
     public SdkPathEditor createPathEditor(final Sdk sdk) {
         return new SdkPathEditor(getNodeText(), LibFileRootType.getInstance(),
-            FileChooserDescriptorFactory.createSingleLocalFileDescriptor());
+            FileChooserDescriptorFactory.singleFileOrDir());
     }
 
     @Override
