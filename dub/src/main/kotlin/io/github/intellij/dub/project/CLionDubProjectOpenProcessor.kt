@@ -44,13 +44,12 @@ class CLionDubProjectOpenProcessor : ProjectOpenProcessor() {
 
     override suspend fun openProjectAsync(
         virtualFile: VirtualFile,
-        projectToClose: Project?,
-        forceOpenInNewFrame: Boolean
+        projectOpenOptions: ProjectOpenOptions
     ): Project? {
-        if (projectToClose != null && !forceOpenInNewFrame) {
+        if (projectOpenOptions.projectToClose != null && !projectOpenOptions.forceOpenInNewFrame) {
             val exitCode = ProjectUtil.confirmOpenOrAttachProject() // ProjectUtil.confirmOpenNewProject(false)
             if (exitCode == GeneralSettings.OPEN_PROJECT_SAME_WINDOW) {
-                if (!ProjectManager.getInstance().closeAndDispose(projectToClose)) {
+                if (!ProjectManager.getInstance().closeAndDispose(projectOpenOptions.projectToClose!!)) {
                     return null
                 }
             } else if (exitCode != GeneralSettings.OPEN_PROJECT_NEW_WINDOW) {

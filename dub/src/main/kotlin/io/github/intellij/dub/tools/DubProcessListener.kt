@@ -1,16 +1,15 @@
 package io.github.intellij.dub.tools
 
-import com.intellij.execution.process.ProcessAdapter
 import com.intellij.execution.process.ProcessEvent
+import com.intellij.execution.process.ProcessListener
 import com.intellij.execution.process.ProcessOutputTypes
 import com.intellij.openapi.util.Key
-import java.util.*
 
 /**
  * @author Samael Bate (singingbush)
  * created on 06/02/18
  */
-class DubProcessListener : ProcessAdapter() {
+class DubProcessListener : ProcessListener {
     // use StringBuffer because StringBuilder is not thread safe
     private val output = StringBuffer() // all output from stdout and stderr
     private val stdout = StringBuffer()

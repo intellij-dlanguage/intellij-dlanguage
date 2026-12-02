@@ -32,7 +32,6 @@ final class DCompletionProvider extends CompletionProvider<CompletionParameters>
     @Override
     protected void addCompletions(@NotNull CompletionParameters parameters, @NotNull ProcessingContext context, @NotNull CompletionResultSet result) {
         final PsiFile file = parameters.getOriginalFile();
-        final String fileText = file.getText();
 
         final CompletableFuture<List<Completion>> completionsFuture = CompletableFuture.runAsync(() -> {
             final DCDCompletionServer dcdCompletionServer = ApplicationManager.getApplication().runReadAction((Computable<DCDCompletionServer>)() -> {
@@ -52,8 +51,8 @@ final class DCompletionProvider extends CompletionProvider<CompletionParameters>
                 .runReadAction((Computable<Integer>) () -> parameters.getEditor().getCaretModel().getOffset());
 
             try {
-                return DCDCompletionClient.autoComplete(position, file, fileText);
-            } catch (DCDCompletionClient.DCDError e) {
+                return DCDCompletionClient.autoComplete(position, file);
+            } catch (DCDCompletionClient.DCDClientException e) {
                 log.warn(String.format("There was a problem using dcd-client on file %s at position %s",
                     file.getVirtualFile().getName(),
                     position), e);

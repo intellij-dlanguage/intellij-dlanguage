@@ -7,11 +7,9 @@ import com.intellij.execution.configurations.ModuleBasedConfiguration
 import com.intellij.execution.configurations.ParametersList
 import com.intellij.execution.impl.RunManagerImpl
 import com.intellij.execution.process.OSProcessHandler
-import com.intellij.execution.process.ProcessAdapter
 import com.intellij.execution.process.ProcessEvent
+import com.intellij.execution.process.ProcessListener
 import com.intellij.execution.process.ProcessOutputTypes
-import com.intellij.ide.util.projectWizard.ModuleWizardStep
-import com.intellij.ide.util.projectWizard.WizardContext
 import com.intellij.notification.NotificationGroupManager
 import com.intellij.notification.NotificationType
 import com.intellij.openapi.application.ApplicationManager
@@ -22,7 +20,6 @@ import com.intellij.openapi.module.ModuleWithNameAlreadyExists
 import com.intellij.openapi.options.ConfigurationException
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.roots.ModifiableRootModel
-import com.intellij.openapi.roots.ui.configuration.ModulesProvider
 import com.intellij.openapi.util.InvalidDataException
 import com.intellij.openapi.util.Key
 import io.github.intellij.dlanguage.DlangBundle.message
@@ -172,7 +169,7 @@ class DlangDubModuleBuilder :
         }
     }
 
-    private class DubInitListener : ProcessAdapter() {
+    private class DubInitListener : ProcessListener {
         private val buffer = StringBuffer() // use StringBuffer because StringBuilder is not thread safe
         private val errors = AtomicBoolean()
         val output: String

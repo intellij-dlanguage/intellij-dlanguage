@@ -3,8 +3,8 @@ package io.github.intellij.dub.actions
 import com.intellij.execution.ExecutionException
 import com.intellij.execution.configurations.GeneralCommandLine
 import com.intellij.execution.process.OSProcessHandler
-import com.intellij.execution.process.ProcessAdapter
 import com.intellij.execution.process.ProcessEvent
+import com.intellij.execution.process.ProcessListener
 import com.intellij.notification.NotificationGroupManager
 import com.intellij.notification.NotificationType
 import com.intellij.openapi.actionSystem.ActionUpdateThread
@@ -31,12 +31,11 @@ import com.intellij.openapi.util.SystemInfo
 import com.intellij.openapi.vfs.LocalFileSystem
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.openapi.vfs.VirtualFileManager
-import io.github.intellij.dlanguage.DLanguage
-import io.github.intellij.dub.DubBundle
 import io.github.intellij.dlanguage.library.DlangLibraryType
 import io.github.intellij.dlanguage.module.DlangModuleType
 import io.github.intellij.dlanguage.utils.DToolsNotificationAction
 import io.github.intellij.dub.Dub
+import io.github.intellij.dub.DubBundle
 import io.github.intellij.dub.project.DubConfigurationParser
 import io.github.intellij.dub.project.DubPackage
 import io.github.intellij.dub.service.DubBinaryPathProvider
@@ -294,7 +293,7 @@ class ProcessDLibs : AnAction(
             val buffer = StringBuffer() // use StringBuffer because StringBuilder is not thread safe
             val errors = ArrayList<String>()
 
-            process.addProcessListener(object : ProcessAdapter() {
+            process.addProcessListener(object : ProcessListener {
                 override fun onTextAvailable(event: ProcessEvent, outputType: Key<*>) {
                     when (outputType.toString()) {
                         "stdout" -> buffer.append(event.text)

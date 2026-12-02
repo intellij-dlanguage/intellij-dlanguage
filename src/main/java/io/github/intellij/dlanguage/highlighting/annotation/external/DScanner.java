@@ -3,10 +3,7 @@ package io.github.intellij.dlanguage.highlighting.annotation.external;
 import com.intellij.execution.ExecutionException;
 import com.intellij.execution.configurations.GeneralCommandLine;
 import com.intellij.execution.configurations.ParametersList;
-import com.intellij.execution.process.OSProcessHandler;
-import com.intellij.execution.process.ProcessAdapter;
-import com.intellij.execution.process.ProcessEvent;
-import com.intellij.execution.process.ProcessOutputTypes;
+import com.intellij.execution.process.*;
 import com.intellij.lang.annotation.AnnotationHolder;
 import com.intellij.lang.annotation.HighlightSeverity;
 import com.intellij.notification.NotificationGroupManager;
@@ -103,7 +100,7 @@ public class DScanner implements DlangLinter {
                 LOG.trace("Starting DScanner process");
 
                 final OSProcessHandler process = new OSProcessHandler(cmd.createProcess(), cmd.getCommandLineString());
-                process.addProcessListener(new ProcessAdapter() {
+                process.addProcessListener(new ProcessListener() {
                     @Override
                     public void onTextAvailable(@NotNull final ProcessEvent event, @NotNull final Key outputType) {
                         // we don't care about "system" or "stderr"

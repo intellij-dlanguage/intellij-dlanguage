@@ -26,6 +26,6 @@ public class DStubBasedPsiElementBase<T extends StubElement<? extends PsiElement
 
     @Override
     public String toString() {
-        return getElementType().toString();
+        return getElementTypeImpl().toString();
     }
 }
