@@ -159,7 +159,7 @@ class OutputElementsEditor(state: ModuleConfigurationState) : ModuleElementsEdit
 
     private fun updateOutputPathPresentation() {
         if (this.compilerExtension!!.isCompilerOutputPathInherited) {
-            val baseUrl = ProjectStructureConfigurable.getInstance(myProject).projectConfig.compilerOutputUrl
+            val baseUrl = ProjectStructureConfigurable.getInstance(myProject).projectConfig?.compilerOutputUrl
             moduleCompileOutputChanged(baseUrl, model.module.name)
         } else {
             val compilerOutputPath = this.compilerExtension!!.compilerOutputPath

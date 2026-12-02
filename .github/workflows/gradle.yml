@@ -20,8 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # todo: After 1.40 is released we need to target 2026.3 and above ['2026.3', '2026.3.0.1']
-        idea: [ '2026.2', '2026.2.4', '2026.2.5', '2026.2.5.1' ]
+        idea: [ '2026.2', '2026.2.4', '2026.2.5', '2026.2.5.1', '2026.3', '2026.3.0.1'   ]
         jdk: [ '25' ]
         #os: [ubuntu-latest, windows-latest, macOS-latest]
 

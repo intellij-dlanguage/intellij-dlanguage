@@ -14,8 +14,7 @@ class SDLangHighlighter : SyntaxHighlighterBase() {
 
     override fun getHighlightingLexer(): Lexer = SDLangHighlightingLexer()
 
-    // todo: tokenType arg will become non-null in Intellij 2026.3
-    override fun getTokenHighlights(tokenType: IElementType?): Array<TextAttributesKey> =
+    override fun getTokenHighlights(tokenType: IElementType): Array<TextAttributesKey> =
         pack(tokenSetMap(tokenType)?.textAttributesKey)
 
     private fun tokenSetMap(tokenType: IElementType?): SDLangColor? = when (tokenType) {
