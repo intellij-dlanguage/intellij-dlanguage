@@ -22,6 +22,16 @@ import java.util.Locale
 */
 class ServeDDescriptor(project: Project, /* val cmdBuilder: ServeDCommandLineBuilder */) : ProjectWideLspClientDescriptor(project, "Serve-D") {
 
+//        private val serveDCommands = ServeDCommands()
+//
+//        // todo: implement custom commands if needed, or get rid of this
+//        private class ServeDCommands : LspCommandsSupport() {
+//            override fun executeCommand(server: LspServer, contextFile: VirtualFile, command: Command) {
+//                thisLogger().info("Serve-D command: ${command.command}")
+//                super.executeCommand(server, contextFile, command)
+//            }
+//        }
+
     override fun isSupportedFile(file: VirtualFile) = ProjectRootManager.getInstance(this.project)
         .fileIndex.isInProject(file)
         .and(file.fileType == DlangFileType)
@@ -30,7 +40,7 @@ class ServeDDescriptor(project: Project, /* val cmdBuilder: ServeDCommandLineBui
     override fun createCommandLine() = GeneralCommandLine(
             ApplicationManager.getApplication().getService(ServeDSettingsState::class.java).state.binaryPath,
             "--require", "D",
-            "--loglevel", "all", // can accept "all|trace|info|warning|error|critical|fatal|off"
+            "--loglevel", ApplicationManager.getApplication().getService(ServeDSettingsState::class.java).state.loglevel, // can accept "all|trace|info|warning|error|critical|fatal|off"
             "--lang", (Locale.getDefault() ?: Locale.UK).language,
             "--provide", "http", // needed for downloading tools
 //                "--provide", "implement-snippets",

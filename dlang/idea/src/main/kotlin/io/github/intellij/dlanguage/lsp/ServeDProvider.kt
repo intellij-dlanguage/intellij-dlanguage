@@ -1,11 +1,13 @@
 package io.github.intellij.dlanguage.lsp
 
+import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.roots.ProjectRootManager
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.platform.lsp.api.*
 import com.intellij.platform.lsp.api.lsWidget.LspClientWidgetItem
+import com.intellij.platform.lsp.api.lsWidget.LspWidgetInternalService
 import io.github.intellij.dlanguage.DLanguage
 import io.github.intellij.dlanguage.DlangFileType
 import io.github.intellij.dlanguage.lsp.settings.ServeDSettings
@@ -52,12 +54,18 @@ class ServeDProvider : LspIntegrationProvider {
         lspClient: LspClient,
         currentFile: VirtualFile?
     ): LspClientWidgetItem? {
-        return LspClientWidgetItem(
+        return object : LspClientWidgetItem(
             lspClient=lspClient,
             currentFile=currentFile,
             icon=DLanguage.Icons.DTOOL_SERVE_D,
-            settingsPageClass=ServeDSettings::class.java // todo: finish working on ServeDSettings
-        )
+            settingsPageClass=ServeDSettings::class.java
+        ) {
+            override fun createAdditionalInlineActions(): List<AnAction> {
+                val showErrorOutputAction = com.intellij.openapi.components.service<LspWidgetInternalService>().createShowErrorOutputAction(lspClient)
+
+                return showErrorOutputAction?.let { showServeDstdOut -> listOf(showServeDstdOut) } ?: emptyList()
+            }
+        }
     }
 
 }

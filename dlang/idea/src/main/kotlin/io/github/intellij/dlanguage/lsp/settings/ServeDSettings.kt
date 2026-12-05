@@ -4,6 +4,7 @@ import com.intellij.ide.BrowserUtil
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory
 import com.intellij.openapi.options.SearchableConfigurable
+import com.intellij.openapi.ui.ComboBox
 import com.intellij.openapi.ui.TextFieldWithBrowseButton
 import com.intellij.openapi.ui.validation.CHECK_NON_EMPTY
 import com.intellij.openapi.ui.validation.DialogValidation
@@ -29,11 +30,12 @@ class ServeDSettings : SearchableConfigurable {
 
     private companion object {
         const val ID: String = "SERVE_D"
-        const val DISPLAY_NAME: String = "D LSP (Serve-D)"
+        const val DISPLAY_NAME: String = "D Language Server (Serve-D)"
     }
 
     private lateinit var acceptRisk: Cell<JBCheckBox>
     private lateinit var serveDPath: Cell<TextFieldWithBrowseButton>
+    private lateinit var logLevel: Cell<ComboBox<String>>
 
     private val CHECK_EXECUTABLE = DialogValidation.WithParameter<() -> String> { getStr ->
         DialogValidation { if (getStr().isEmpty()) error("Selected path is not executable") else null }
@@ -57,8 +59,9 @@ class ServeDSettings : SearchableConfigurable {
                 }.contextHelp("The Serve-D language server is not part of this plugin and will need to be installed manually", "Serve-D")
             }
 
-            group {
-                row("Serve D:") {
+            group("Serve-D Settings:") {
+                row("Binary Path:") {
+
                     serveDPath = textFieldWithBrowseButton(
                         FileChooserDescriptorFactory.createSingleFileOrExecutableAppDescriptor().withTitle("Select Serve-D Executable"),
                         project=null,
@@ -74,11 +77,11 @@ class ServeDSettings : SearchableConfigurable {
                         .comment("Select path to the Serve-D executable.")
                 }.bottomGap(BottomGap.MEDIUM)
 
-                // row() {
-                //     comboBox(items = listOf("all", "trace", "info", "warning", "error", "critical", "fatal", "off"))
-                //         .align(AlignX.LEFT)
-                //         .commentRight("Set the log level for serve-d.")
-                // }
+                row("Log Level:") {
+                    logLevel = comboBox(items = listOf("all", "trace", "info", "warning", "error", "critical", "fatal", "off"))
+                        .align(AlignX.LEFT)
+                        .commentRight("Set the log level for serve-d.")
+                }.bottomGap(BottomGap.MEDIUM)
             }.enabledIf(acceptRisk.selected)
         }
 
@@ -87,12 +90,13 @@ class ServeDSettings : SearchableConfigurable {
 
         return settingsState.state != ServeDSettingsState.ServeDConfigSettings(
             binaryPath = this.serveDPath.component.text,
-            acceptedPreviewFeature = this.acceptRisk.component.isSelected
+            acceptedPreviewFeature = this.acceptRisk.component.isSelected,
+            loglevel = this.logLevel.component.selectedItem as String
         )
     }
 
     //override fun getHelpTopic(): @NonNls String? {
-    //    return super.getHelpTopic()
+    //    return super.getHelpTopic() // todo: enable this when merging the web help topic support branch
     //}
 
     override fun reset() {
@@ -100,6 +104,7 @@ class ServeDSettings : SearchableConfigurable {
 
         this.acceptRisk.component.isSelected = settingsState.state.acceptedPreviewFeature
         this.serveDPath.component.text = settingsState.state.binaryPath
+        this.logLevel.component.selectedItem = settingsState.state.loglevel
     }
 
     override fun apply() {
@@ -107,6 +112,7 @@ class ServeDSettings : SearchableConfigurable {
 
         settingsState.state.acceptedPreviewFeature = this.acceptRisk.component.isSelected
         settingsState.state.binaryPath = this.serveDPath.component.text
+        settingsState.state.loglevel = this.logLevel.component.selectedItem as String
 
         // runWithModalProgressBlocking(ModalTaskOwner.guess(), "") {
         //     saveSettings(ApplicationManager.getApplication(), forceSavingAllSettings = true)

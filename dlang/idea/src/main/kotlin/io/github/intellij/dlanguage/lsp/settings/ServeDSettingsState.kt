@@ -47,11 +47,13 @@ open class ServeDSettingsState : PersistentStateComponent<ServeDSettingsState.Se
     @Tag("served")
     data class ServeDConfigSettings(
         @Tag("path") var binaryPath: String = "",
-        @Tag("acceptedPreviewFeature") var acceptedPreviewFeature: Boolean = false
+        @Tag("acceptedPreviewFeature") var acceptedPreviewFeature: Boolean = false,
+        @Tag(value = "loglevel", textIfEmpty = "error") var loglevel: String = "error", // can accept "all|trace|info|warning|error|critical|fatal|off"
     ) : Comparable<ServeDConfigSettings> {
         override fun compareTo(other: ServeDConfigSettings): Int = compareValuesBy(this, other,
             { it.binaryPath },
             { it.acceptedPreviewFeature },
+            { it.loglevel }
         )
     }
 

@@ -44,6 +44,8 @@ class ServeDLanguageClient(private val project: Project, handler: LspServerNotif
     *
     * Requests:
     *  - "served/buildTasks" : returns Task[]
+    *  - "served/getConfig" : returns the current dub configuration or null
+    *  - "served/listDependencies" : returns DubDependency[]
     *
     * Notifications:
     * - "served/doDscanner"
