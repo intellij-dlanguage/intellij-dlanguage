@@ -524,9 +524,6 @@
                 <preferred-size width="150" height="50"/>
               </grid>
             </constraints>
-            <properties>
-              <font name="Courier New"/>
-            </properties>
           </component>
         </children>
       </grid>
