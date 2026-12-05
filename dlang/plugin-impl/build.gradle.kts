@@ -1,3 +1,4 @@
+import org.jetbrains.intellij.platform.gradle.tasks.PrepareSandboxTask
 import org.jetbrains.intellij.platform.gradle.tasks.VerifyPluginTask.FailureLevel
 import org.jetbrains.intellij.platform.gradle.tasks.VerifyPluginTask.VerificationReportsFormats
 
@@ -92,8 +93,8 @@ tasks {
                 )
         }
     }
-    prepareSandbox {
-        // disable unnecessary plugins in the sandbox IDE
+    // disable unnecessary plugins in the sandbox IDE when running locally or doing tests
+    withType(PrepareSandboxTask::class.java).configureEach {
         disabledPlugins.addAll(
             "com.intellij.ml.llm",
             "com.intellij.mcpServer",
@@ -102,10 +103,17 @@ tasks {
             "Docker",
             "com.intellij.kubernetes",
             "org.intellij.qodana",
+            "org.intellij.groovy",
+            "com.jetbrains.codeWithMe",
+            "com.intellij.tipsOfTheDay",
             "intellij.jupyter",
             "hg4idea",
             "training"
         )
+        // potentially we could disable all bundled plugins using:
+//        disabledPlugins.addAll(provider {
+//            intellijPlatform.productInfo.bundledPlugins
+//        })
     }
 }
 
