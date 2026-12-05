@@ -3,7 +3,6 @@ package io.github.intellij.dub.project
 import com.intellij.ide.GeneralSettings
 import com.intellij.ide.impl.ProjectUtil
 import com.intellij.ide.util.projectWizard.WizardContext
-import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.module.ModuleManager
 import com.intellij.openapi.project.Project
@@ -12,6 +11,7 @@ import com.intellij.openapi.roots.ProjectRootManager
 import com.intellij.openapi.ui.Messages
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.openapi.application.EDT
+import com.intellij.openapi.application.runWriteAction
 import com.intellij.projectImport.ProjectImportBuilder
 import com.intellij.projectImport.ProjectOpenProcessorBase
 import com.intellij.util.ArrayUtil
@@ -87,10 +87,13 @@ class DubProjectOpenProcessor : ProjectOpenProcessorBase<DubProjectImportBuilder
             val sdk = DlangSdkType.findOrCreateSdk()
             val builder = DlangModuleBuilder(sdk)
 
-            ApplicationManager.getApplication().runWriteAction {
-                // must be run in a write action
-                ProjectRootManager.getInstance(project).projectSdk = sdk
-            };
+            // Overall this function has to run on the EDT. However, slow functions are prohibited on EDT
+            // so we switch to IO here for running the write action (fixes #1233)
+            withContext(Dispatchers.IO) {
+                runWriteAction {
+                    ProjectRootManager.getInstance(project).projectSdk = sdk
+                }
+            }
 
             // must run on EDT for AWT events (can show dialog) but not in write action
             builder.commit(project)
