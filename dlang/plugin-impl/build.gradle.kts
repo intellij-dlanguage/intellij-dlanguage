@@ -66,11 +66,11 @@ intellijPlatform {
 	    // Ignoring can help when updating the Platform Plugin but errors should be addressed when targeting a new IDE version
         val ignoredFailures = setOf(
             FailureLevel.INTERNAL_API_USAGES,
-            FailureLevel.OVERRIDE_ONLY_API_USAGES,
+//            FailureLevel.OVERRIDE_ONLY_API_USAGES,
             FailureLevel.SCHEDULED_FOR_REMOVAL_API_USAGES,
             FailureLevel.NOT_DYNAMIC, // no idea where this error comes from
-            FailureLevel.PLUGIN_STRUCTURE_WARNINGS,
-            FailureLevel.MISSING_DEPENDENCIES,
+            FailureLevel.PLUGIN_STRUCTURE_WARNINGS, // duplicated 'com.intellij.modules.lang' dependency
+//            FailureLevel.MISSING_DEPENDENCIES,
             FailureLevel.COMPATIBILITY_WARNINGS,
             FailureLevel.DEPRECATED_API_USAGES,
             FailureLevel.EXPERIMENTAL_API_USAGES,
