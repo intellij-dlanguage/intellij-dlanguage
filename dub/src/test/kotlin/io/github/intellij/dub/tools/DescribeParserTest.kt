@@ -1,7 +1,8 @@
 package io.github.intellij.dub.tools
 
-import com.intellij.testFramework.LightPlatformTestCase
+import com.intellij.testFramework.LightPlatform4TestCase
 import io.github.intellij.dub.project.DubPackage
+import org.junit.Test
 import java.nio.file.Files
 import java.nio.file.Paths
 
@@ -9,10 +10,11 @@ import java.nio.file.Paths
  * @author Samael Bate (singingbush)
  * created on 06/02/18
  */
-class DescribeParserTest : LightPlatformTestCase() {
+class DescribeParserTest : LightPlatform4TestCase() {
 
     var parser: DescribeParser = DescribeParserImpl()
 
+    @Test
     @Throws(Exception::class)
     fun `test parsing the json output of dub describe With Unix paths`() {
         val json = String(Files.readAllBytes(
@@ -46,6 +48,7 @@ class DescribeParserTest : LightPlatformTestCase() {
         }
     }
 
+    @Test
     @Throws(Exception::class)
     fun `test parsing the json output of dub describe With Windows paths`() {
         val json = String(Files.readAllBytes(

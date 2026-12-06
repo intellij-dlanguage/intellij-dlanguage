@@ -1,10 +1,12 @@
 package io.github.intellij.dub.run
 
-import com.intellij.testFramework.LightPlatformTestCase
+import com.intellij.testFramework.LightPlatform4TestCase
 import junit.framework.TestCase
+import org.junit.Test
 
-class DubBuildSourceFileFilterTest : LightPlatformTestCase() {
+class DubBuildSourceFileFilterTest : LightPlatform4TestCase() {
 
+    @Test
     @Throws(Exception::class)
     fun `test line match correctly matching`() {
         TestCase.assertTrue("source\\package\\app.d Some Log output".matches(DubBuildSourceFileFilter.D_SOURCE_PATH_FORMAT))
@@ -15,6 +17,7 @@ class DubBuildSourceFileFilterTest : LightPlatformTestCase() {
 
     }
 
+    @Test
     @Throws(Exception::class)
     fun `test the regex for splitting a D source path, line no, and message`() {
         TestCase.assertEquals("source\\package\\app.d",
@@ -28,7 +31,6 @@ class DubBuildSourceFileFilterTest : LightPlatformTestCase() {
         TestCase.assertEquals("Some Log output",
             DubBuildSourceFileFilter.D_SOURCE_PATH_FORMAT.find("source\\package\\app.d Some Log output")!!.groupValues[3]
         )
-
 
         TestCase.assertEquals("source\\package\\app.d",
             DubBuildSourceFileFilter.D_SOURCE_PATH_FORMAT.find("source\\package\\app.d(53,31) Some Log output")!!.groupValues[1]
@@ -70,6 +72,7 @@ class DubBuildSourceFileFilterTest : LightPlatformTestCase() {
     }
 
 
+    @Test
     @Throws(Exception::class)
     fun `test filtering dub output for source file`() {
         val line = "source\\config\\database.d(53,31):    blah blah blah, some other stuff"
@@ -92,6 +95,7 @@ class DubBuildSourceFileFilterTest : LightPlatformTestCase() {
     * This test was added due to error report on Sentry.io
     * User got an IndexOutOfBoundsException for dub output that isn't expected
     */
+    @Test
     @Throws(Exception::class)
     fun `test can handle unexpected input (issue #914)`() {
         val line = "00:53:21.770 2> -break-insert -f C:/my/project/source/app.d:7"
@@ -103,6 +107,7 @@ class DubBuildSourceFileFilterTest : LightPlatformTestCase() {
         TestCase.assertNull(filter.applyFilter(line, line.length))
     }
 
+    @Test
     @Throws(Exception::class)
     fun `test filtering dub output for linker error (issue #625)`() {
         val line = "source/app.d:21 _D3std9exception__T7bailOutHTC9ExceptionZQwFNaNfAyamMAxaZNn [0x10c0aa25a]"
@@ -121,6 +126,7 @@ class DubBuildSourceFileFilterTest : LightPlatformTestCase() {
         )
     }
 
+    @Test
     @Throws(Exception::class)
     fun `test filtering dub output without source file (no colon)`() {
         val line = "blah blah blah, some kind of output"
@@ -132,6 +138,7 @@ class DubBuildSourceFileFilterTest : LightPlatformTestCase() {
         TestCase.assertNull("shouldn't apply filter if no source found", result)
     }
 
+    @Test
     @Throws(Exception::class)
     fun `test filtering dub output with some file path inside`() {
         val line = "Starting process 'command 'rdmd''. Working directory: /path/to/intellij/intellij-dlanguage/gen/io/github/intellij/dlanguage/psi Command: rdmd types_regen_script.d\n"

@@ -1,6 +1,6 @@
 package io.github.intellij.dub.project;
 
-import com.intellij.testFramework.LightPlatformTestCase;
+import com.intellij.testFramework.LightPlatform4TestCase;
 import org.junit.Ignore;
 
 import javax.swing.tree.DefaultMutableTreeNode;
@@ -22,7 +22,7 @@ import java.util.stream.Stream;
  * @author singingbush
  */
 @Ignore
-public class DubConfigurationParserTest { // extends LightPlatformTestCase {
+public class DubConfigurationParserTest { // extends LightPlatform4TestCase {
 
 //    todo: come back and rethink how we test dub
 //    @Override
