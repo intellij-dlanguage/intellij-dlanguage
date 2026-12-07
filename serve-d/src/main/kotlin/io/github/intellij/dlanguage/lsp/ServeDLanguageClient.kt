@@ -12,7 +12,6 @@ import com.intellij.util.download.impl.DownloadableFileDescriptionImpl
 import io.github.intellij.dlanguage.lsp.dto.InteractiveDownloadParams
 import io.github.intellij.dlanguage.lsp.dto.UpdateSettingParams
 import io.github.intellij.dlanguage.lsp.dto.WorkspaceStateParams
-import kotlinx.coroutines.coroutineScope
 import org.eclipse.lsp4j.ConfigurationItem
 import org.eclipse.lsp4j.MessageParams
 import org.eclipse.lsp4j.MessageType
@@ -48,6 +47,7 @@ class ServeDLanguageClient(private val project: Project, handler: LspServerNotif
     *  - "served/listDependencies" : returns DubDependency[]
     *
     * Notifications:
+    * - "served/getInfo"
     * - "served/doDscanner"
     * - "served/searchFile"
     * - "served/findFilesByModule"
@@ -64,10 +64,9 @@ class ServeDLanguageClient(private val project: Project, handler: LspServerNotif
         thisLogger().info("Received coded/changedSelectedWorkspace notification with params: ${params}")
 
         // todo: complete implementation to handle workspace change
-        if (params.uri != project.basePath) {
+        if (params.uri != "file://${project.basePath}") {
             // todo: probably need to normalise these values
-            thisLogger().info("LSP workspace: '${params.uri}' != Project base path: '${project.basePath}'")
-            // todo: stop server if they truly don't match?? LspServerManager.getInstance(project).stopServers()
+            thisLogger().warn("LSP workspace: '${params.uri}' != Project base path: '${project.basePath}'")
         }
     }
 
@@ -113,8 +112,7 @@ class ServeDLanguageClient(private val project: Project, handler: LspServerNotif
         // "dcd-server"
         // "Successfully installed DCD"
 
-        // thisLogger().info("Received coded/logInstall notification: $message")
-        logMessage(MessageParams(MessageType.Info, message)) // perhaps trace?
+        thisLogger().info("Received coded/logInstall notification: $message")
     }
 
 
@@ -145,7 +143,6 @@ class ServeDLanguageClient(private val project: Project, handler: LspServerNotif
     fun initDubTree() {
         thisLogger().info("Received coded/initDubTree : dub has been loaded and the dependency tree can now be fetched")
         // todo: work out what to do with this notification
-        logMessage(MessageParams(MessageType.Info, "dependency tree can now be fetched"))
     }
 
     /**
@@ -155,7 +152,6 @@ class ServeDLanguageClient(private val project: Project, handler: LspServerNotif
     fun updateDubTree() {
         thisLogger().info("Received coded/updateDubTree : dub dependencies have been reloaded")
         // todo: work out what to do with this notification
-        logMessage(MessageParams(MessageType.Info, "dub dependencies have been reloaded"))
     }
 
     private fun downloadTool(url: String, outputPath: String): CompletableFuture<List<Pair<VirtualFile?, DownloadableFileDescription?>?>?> {

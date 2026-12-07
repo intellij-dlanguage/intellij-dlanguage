@@ -43,9 +43,9 @@ class ServeDDescriptor(project: Project, /* val cmdBuilder: ServeDCommandLineBui
             "--loglevel", ApplicationManager.getApplication().getService(ServeDSettingsState::class.java).state.loglevel, // can accept "all|trace|info|warning|error|critical|fatal|off"
             "--lang", (Locale.getDefault() ?: Locale.UK).language,
             "--provide", "http", // needed for downloading tools
-//                "--provide", "implement-snippets",
-//                "--provide", "context-snippets",
-//                "--provide", "default-snippets",
+//                "--provide", "implement-snippets", // made for vscode so would need changes to support intellij
+//                "--provide", "context-snippets", // now default in serve-d
+//                "--provide", "default-snippets", // now default in serve-d
 //                "--provide", "tasks-current",
 //                "--provide", "async-ask-load"
         )

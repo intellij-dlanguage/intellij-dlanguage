@@ -89,7 +89,7 @@ tasks {
                 "-Dide.show.tips.on.startup.default.value=false",
                 "-Dide.debug.mode=true",
                 // The package names have to be prefixed with a #
-                "-Didea.log.debug.categories=#io.github.intellij.dlanguage"
+                "-Didea.log.debug.categories=#io.github.intellij.dlanguage,#com.intellij.platform.lsp"
                 )
         }
     }
