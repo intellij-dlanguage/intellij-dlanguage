@@ -21,9 +21,9 @@
     <change-notes><![CDATA[
         <b>1.40</b> (<a href="https://github.com/intellij-dlanguage/intellij-dlanguage/milestone/77?closed=1">changelist</a>)<br/>
         <ul>
-            <li>Supports IntelliJ IDEA 2026.1 - 2026.1.*</li>
-            <li>Native LSP support (using serve-d)</li>
+            <li>Supports IntelliJ IDEA 2026.2 - 2026.3.*</li>
             <li>Native debugger support</li>
+            <li>bug fixes</li>
         </ul>
     ]]>
     </change-notes>
