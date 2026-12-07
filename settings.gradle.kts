@@ -5,6 +5,7 @@ include (
     "errorreporting",
     "debugger",
     "sdlang",
+    "serve-d",
     "dub",
     "dub:idea",
     "dlang:psi-api",

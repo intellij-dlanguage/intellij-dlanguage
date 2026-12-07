@@ -66,7 +66,7 @@ intellijPlatform {
 	    // Ignoring can help when updating the Platform Plugin but errors should be addressed when targeting a new IDE version
         val ignoredFailures = setOf(
             FailureLevel.INTERNAL_API_USAGES,
-//            FailureLevel.OVERRIDE_ONLY_API_USAGES,
+            FailureLevel.OVERRIDE_ONLY_API_USAGES, // had to ignore for LSP (Serve-D) support
             FailureLevel.SCHEDULED_FOR_REMOVAL_API_USAGES,
             FailureLevel.NOT_DYNAMIC, // no idea where this error comes from
             FailureLevel.PLUGIN_STRUCTURE_WARNINGS, // duplicated 'com.intellij.modules.lang' dependency
@@ -89,7 +89,7 @@ tasks {
                 "-Dide.show.tips.on.startup.default.value=false",
                 "-Dide.debug.mode=true",
                 // The package names have to be prefixed with a #
-                "-Didea.log.debug.categories=#io.github.intellij.dlanguage"
+                "-Didea.log.debug.categories=#io.github.intellij.dlanguage,#com.intellij.platform.lsp"
                 )
         }
     }
@@ -133,6 +133,7 @@ dependencies {
         pluginComposedModule(implementation (project(":errorreporting")))
         pluginComposedModule(implementation (project(":debugger")))
         pluginComposedModule(implementation (project(":sdlang")))
+        pluginComposedModule(implementation (project(":serve-d")))
         pluginComposedModule(implementation (project(":dub")))
         pluginComposedModule(implementation (project(":dlang:psi-impl")))
         pluginComposedModule(implementation (project(":dlang:idea")))
@@ -168,6 +169,7 @@ dependencies {
     // kover (project(":errorreporting"))
     kover (project(":debugger"))
     kover (project(":sdlang"))
+    kover (project(":serve-d"))
     kover (project(":dub"))
     kover (project(":dlang:psi-api"))
     kover (project(":dlang:psi-impl"))
