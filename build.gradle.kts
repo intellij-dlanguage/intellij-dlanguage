@@ -108,9 +108,10 @@ dependencies {
 
     intellijPlatform {
         intellijIdea(providers.gradleProperty("ideaVersion").get())
-        bundledModules(
-            "intellij.platform.langInjection",
-            )
+        // test on local install Mac:
+        //local("/Users/user/Applications/IntelliJ IDEA Ultimate.app")
+        bundledModule("intellij.platform.langInjection")
+
         // TODO remove if when stop support for 2026.2 and merge the two bundledPlugin
         if (providers.gradleProperty("ideaVersion").get().startsWith("2026.2")) {
            bundledModules(
@@ -123,6 +124,7 @@ dependencies {
             "com.intellij.java.ide",
             "com.intellij.modules.json",
             "com.intellij.copyright",
+            "com.intellij.diagram" // previously "uml"
         )
         // TODO remove if when stop support for 2026.2 and merge the two bundledPlugin
         if (!providers.gradleProperty("ideaVersion").get().startsWith("2026.2")) {
@@ -130,6 +132,10 @@ dependencies {
             "com.intellij.platform.testRunner",
             )
         }
+
+        // not sure if need this:
+        // testBundledModule("com.intellij.diagram")
+
         testFramework(TestFrameworkType.Platform)
         testFramework(TestFrameworkType.Plugin.Java)
     }
